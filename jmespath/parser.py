@@ -534,5 +534,5 @@ class ParsedResult(object):
         contents = renderer.visit(self.parsed)
         return contents
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return repr(self.parsed)
