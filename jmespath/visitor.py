@@ -120,7 +120,7 @@ class TreeInterpreter(Visitor):
     _EQUALITY_OPS = ['eq', 'ne']
     MAP_TYPE = dict
 
-    def __init__(self, options=None):
+    def __init__(self, options=None) -> None:
         super(TreeInterpreter, self).__init__()
         self._dict_cls = self.MAP_TYPE
         if options is None:
@@ -133,10 +133,14 @@ class TreeInterpreter(Visitor):
         else:
             self._functions = functions.Functions()
 
-    def default_visit(self, node, *args, **kwargs):
+    def default_visit(
+        self, node: Dict[str, Any], *args: Any, **kwargs: Any
+    ) -> Any:
         raise NotImplementedError(node['type'])
 
-    def visit_subexpression(self, node, value):
+    def visit_subexpression(
+        self, node: Dict[str, Any], value: Any
+    ) -> Any:
         result = value
         for node in node['children']:
             result = self.visit(node, result)
