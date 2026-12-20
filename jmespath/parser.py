@@ -477,13 +477,13 @@ class Parser(object):
     def _current_token(self) -> str:
         return self._tokens[self._index]['type']
 
-    def _lookahead(self, number):
+    def _lookahead(self, number: int) -> str:
         return self._tokens[self._index + number]['type']
 
-    def _lookahead_token(self, number):
+    def _lookahead_token(self, number: int) -> Dict[str, Any]:
         return self._tokens[self._index + number]
 
-    def _raise_parse_error_for_token(self, token, reason):
+    def _raise_parse_error_for_token(self, token: Dict[str, Any], reason: str) -> None:
         lex_position = token['start']
         actual_value = token['value']
         actual_type = token['type']
