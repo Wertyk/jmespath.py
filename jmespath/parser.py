@@ -382,8 +382,8 @@ class Parser(object):
         self._match('rbracket')
         return ast.multi_select_list(expressions)
 
-    def _parse_multi_select_hash(self):
-        pairs = []
+    def _parse_multi_select_hash(self) -> Dict[str, Any]:
+        pairs: List[Dict[str, Any]] = []
         while True:
             key_token = self._lookahead_token(0)
             # Before getting the token value, verify it's
@@ -402,7 +402,7 @@ class Parser(object):
                 break
         return ast.multi_select_dict(nodes=pairs)
 
-    def _parse_projection_rhs(self, binding_power):
+    def _parse_projection_rhs(self, binding_power: int) -> Dict[str, Any]:
         # Parse the right hand side of the projection.
         if self.BINDING_POWER[self._current_token()] < self._PROJECTION_STOP:
             # BP of 10 are all the tokens that stop a projection.
@@ -419,7 +419,7 @@ class Parser(object):
                                               'syntax error')
         return right
 
-    def _parse_dot_rhs(self, binding_power):
+    def _parse_dot_rhs(self, binding_power: int):
         # From the grammar:
         # expression '.' ( identifier /
         #                  multi-select-list /
