@@ -300,30 +300,34 @@ class TreeInterpreter(Visitor):
             return False
         return not original_result
 
-    def visit_pipe(self, node, value):
+    def visit_pipe(self, node: Dict[str, Any], value: Any) -> Any:
         result = value
         for node in node['children']:
             result = self.visit(node, result)
         return result
 
-    def visit_projection(self, node, value):
+    def visit_projection(
+        self, node: Dict[str, Any], value: Any
+    ) -> Optional[list[Any]]:
         base = self.visit(node['children'][0], value)
         if not isinstance(base, list):
             return None
-        collected = []
+        collected: list[Any] = []
         for element in base:
             current = self.visit(node['children'][1], element)
             if current is not None:
                 collected.append(current)
         return collected
 
-    def visit_value_projection(self, node, value):
+    def visit_value_projection(
+        self, node: Dict[str, Any], value: Any
+    ) -> Optional[list[Any]]:
         base = self.visit(node['children'][0], value)
         try:
             base = base.values()
         except AttributeError:
             return None
-        collected = []
+        collected: list[Any] = []
         for element in base:
             current = self.visit(node['children'][1], element)
             if current is not None:
