@@ -118,7 +118,7 @@ class JMESPathTypeError(JMESPathError):
 
 
 class EmptyExpressionError(JMESPathError):
-    def __init__(self):
+    def __init__(self) -> None:
         super(EmptyExpressionError, self).__init__(
             "Invalid JMESPath expression: cannot be empty.")
 
