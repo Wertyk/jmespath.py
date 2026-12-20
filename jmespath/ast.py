@@ -90,5 +90,5 @@ def slice(start, end, step) -> Dict[str, Any]:
     return {"type": "slice", "children": [start, end, step]}
 
 
-def value_projection(left, right):
+def value_projection(left: Any, right: Any) -> Dict[str, Any]:
     return {'type': 'value_projection', 'children': [left, right]}
