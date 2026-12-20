@@ -179,7 +179,7 @@ class Lexer(object):
         return {'type': 'literal', 'value': parsed_json,
                 'start': start, 'end': token_len}
 
-    def _consume_quoted_identifier(self):
+    def _consume_quoted_identifier(self) -> Dict[str, Any]:
         start = self._position
         lexeme = '"' + self._consume_until('"') + '"'
         try:
@@ -192,14 +192,14 @@ class Lexer(object):
                              lexer_value=lexeme,
                              message=error_message)
 
-    def _consume_raw_string_literal(self):
+    def _consume_raw_string_literal(self) -> Dict[str, Any]:
         start = self._position
         lexeme = self._consume_until("'").replace("\\'", "'")
         token_len = self._position - start
         return {'type': 'literal', 'value': lexeme,
                 'start': start, 'end': token_len}
 
-    def _match_or_else(self, expected, match_type, else_type):
+    def _match_or_else(self, expected: str, match_type: str, else_type: str) -> Dict[str, Any]:
         start = self._position
         current = self._current
         next_char = self._next()
