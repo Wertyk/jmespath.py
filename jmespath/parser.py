@@ -211,7 +211,7 @@ class Parser(object):
         else:
             return self._parse_multi_select_list()
 
-    def _parse_index_expression(self):
+    def _parse_index_expression(self) -> Dict[str, Any]:
         # We're here:
         # [<current>
         #  ^
@@ -226,11 +226,11 @@ class Parser(object):
             self._match('rbracket')
             return node
 
-    def _parse_slice_expression(self):
+    def _parse_slice_expression(self) -> Dict[str, Any]:
         # [start:end:step]
         # Where start, end, and step are optional.
         # The last colon is optional as well.
-        parts = [None, None, None]
+        parts: List[Optional[int]] = [None, None, None]
         index = 0
         current_token = self._current_token()
         while not current_token == 'rbracket' and index < 3:
@@ -250,7 +250,7 @@ class Parser(object):
         self._match('rbracket')
         return ast.slice(*parts)
 
-    def _token_nud_current(self, token):
+    def _token_nud_current(self, token: Dict[str, Any]) -> Dict[str, Any]:
         return ast.current_node()
 
     def _token_nud_expref(self, token):
