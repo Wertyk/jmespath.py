@@ -329,16 +329,16 @@ class Parser(object):
     def _token_led_lt(self, left: Dict[str, Any]) -> Dict[str, Any]:
         return self._parse_comparator(left, 'lt')
 
-    def _token_led_lte(self, left):
+    def _token_led_lte(self, left: Dict[str, Any]) -> Dict[str, Any]:
         return self._parse_comparator(left, 'lte')
 
-    def _token_led_flatten(self, left):
+    def _token_led_flatten(self, left: Dict[str, Any]) -> Dict[str, Any]:
         left = ast.flatten(left)
         right = self._parse_projection_rhs(
             self.BINDING_POWER['flatten'])
         return ast.projection(left, right)
 
-    def _token_led_lbracket(self, left):
+    def _token_led_lbracket(self, left: Dict[str, Any]) -> Dict[str, Any]:
         token = self._lookahead_token(0)
         if token['type'] in ['number', 'colon']:
             right = self._parse_index_expression()
