@@ -204,7 +204,9 @@ class TreeInterpreter(Visitor):
                     collected.append(current)
         return collected
 
-    def visit_flatten(self, node, value):
+    def visit_flatten(
+        self, node: Dict[str, Any], value: Any
+    ) -> Optional[list[Any]]:
         base = self.visit(node['children'][0], value)
         if not isinstance(base, list):
             # Can't flatten the object if it's not a list.
@@ -217,10 +219,10 @@ class TreeInterpreter(Visitor):
                 merged_list.append(element)
         return merged_list
 
-    def visit_identity(self, node, value):
+    def visit_identity(self, node: Dict[str, Any], value: Any) -> Any:
         return value
 
-    def visit_index(self, node, value):
+    def visit_index(self, node: Dict[str, Any], value: Any) -> Any:
         # Even though we can index strings, we don't
         # want to support that.
         if not isinstance(value, list):
