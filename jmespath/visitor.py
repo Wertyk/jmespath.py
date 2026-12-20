@@ -352,12 +352,14 @@ class TreeInterpreter(Visitor):
 
 
 class GraphvizVisitor(Visitor):
-    def __init__(self):
+    def __init__(self) -> None:
         super(GraphvizVisitor, self).__init__()
-        self._lines = []
+        self._lines: list[str] = []
         self._count = 1
 
-    def visit(self, node, *args, **kwargs):
+    def visit(
+        self, node: Dict[str, Any], *args: Any, **kwargs: Any
+    ) -> str:
         self._lines.append('digraph AST {')
         current = '%s%s' % (node['type'], self._count)
         self._count += 1
@@ -365,7 +367,7 @@ class GraphvizVisitor(Visitor):
         self._lines.append('}')
         return '\n'.join(self._lines)
 
-    def _visit(self, node, current):
+    def _visit(self, node: Dict[str, Any], current: str) -> None:
         self._lines.append('%s [label="%s(%s)"]' % (
             current, node['type'], node.get('value', '')))
         for child in node.get('children', []):
