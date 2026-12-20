@@ -357,7 +357,7 @@ class Parser(object):
             right = self._parse_projection_rhs(self.BINDING_POWER['star'])
             return ast.projection(left, right)
 
-    def _project_if_slice(self, left, right):
+    def _project_if_slice(self, left: Dict[str, Any], right: Dict[str, Any]) -> Dict[str, Any]:
         index_expr = ast.index_expression([left, right])
         if right['type'] == 'slice':
             return ast.projection(
@@ -366,12 +366,12 @@ class Parser(object):
         else:
             return index_expr
 
-    def _parse_comparator(self, left, comparator):
+    def _parse_comparator(self, left: Dict[str, Any], comparator: str) -> Dict[str, Any]:
         right = self._expression(self.BINDING_POWER[comparator])
         return ast.comparator(comparator, left, right)
 
-    def _parse_multi_select_list(self):
-        expressions = []
+    def _parse_multi_select_list(self) -> Dict[str, Any]:
+        expressions: List[Dict[str, Any]] = []
         while True:
             expression = self._expression()
             expressions.append(expression)
