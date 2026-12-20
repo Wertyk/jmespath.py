@@ -18,15 +18,15 @@ def expref(expression: Dict[str, Any]) -> Dict[str, Any]:
     return {'type': 'expref', 'children': [expression]}
 
 
-def function_expression(name, args):
+def function_expression(name: str, args: list[Dict[str, Any]]) -> Dict[str, Any]:
     return {'type': 'function_expression', 'children': args, 'value': name}
 
 
-def field(name):
+def field(name: str) -> Dict[str, Any]:
     return {"type": "field", "children": [], "value": name}
 
 
-def filter_projection(left, right, comparator):
+def filter_projection(left: Dict[str, Any], right: Dict[str, Any], comparator: Dict[str, Any]) -> Dict[str, Any]:
     return {'type': 'filter_projection', 'children': [left, right, comparator]}
 
 
