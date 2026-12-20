@@ -304,7 +304,7 @@ class Parser(object):
         function_node = ast.function_expression(name, args)
         return function_node
 
-    def _token_led_filter(self, left):
+    def _token_led_filter(self, left: Dict[str, Any]) -> Dict[str, Any]:
         # Filters are projections.
         condition = self._expression(0)
         self._match('rbracket')
@@ -314,10 +314,10 @@ class Parser(object):
             right = self._parse_projection_rhs(self.BINDING_POWER['filter'])
         return ast.filter_projection(left, right, condition)
 
-    def _token_led_eq(self, left):
+    def _token_led_eq(self, left: Dict[str, Any]) -> Dict[str, Any]:
         return self._parse_comparator(left, 'eq')
 
-    def _token_led_ne(self, left):
+    def _token_led_ne(self, left: Dict[str, Any]) -> Dict[str, Any]:
         return self._parse_comparator(left, 'ne')
 
     def _token_led_gt(self, left):
