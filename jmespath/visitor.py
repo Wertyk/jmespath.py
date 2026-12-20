@@ -88,10 +88,12 @@ class _Expression(object):
 
 
 class Visitor(object):
-    def __init__(self):
-        self._method_cache = {}
+    def __init__(self) -> None:
+        self._method_cache: Dict[str, Any] = {}
 
-    def visit(self, node, *args, **kwargs):
+    def visit(
+        self, node: Dict[str, Any], *args: Any, **kwargs: Any
+    ) -> Any:
         node_type = node['type']
         method = self._method_cache.get(node_type)
         if method is None:
@@ -100,7 +102,9 @@ class Visitor(object):
             self._method_cache[node_type] = method
         return method(node, *args, **kwargs)
 
-    def default_visit(self, node, *args, **kwargs):
+    def default_visit(
+        self, node: Dict[str, Any], *args: Any, **kwargs: Any
+    ) -> Any:
         raise NotImplementedError("default_visit")
 
 
