@@ -255,21 +255,27 @@ class TreeInterpreter(Visitor):
     ) -> Any:
         return self.visit(node['children'][0], value)
 
-    def visit_literal(self, node, value):
+    def visit_literal(
+        self, node: Dict[str, Any], value: Any
+    ) -> Any:
         return node['value']
 
-    def visit_multi_select_dict(self, node, value):
+    def visit_multi_select_dict(
+        self, node: Dict[str, Any], value: Any
+    ) -> Optional[Dict[Any, Any]]:
         if value is None:
             return None
-        collected = self._dict_cls()
+        collected: Dict[Any, Any] = self._dict_cls()
         for child in node['children']:
             collected[child['value']] = self.visit(child, value)
         return collected
 
-    def visit_multi_select_list(self, node, value):
+    def visit_multi_select_list(
+        self, node: Dict[str, Any], value: Any
+    ) -> Optional[list[Any]]:
         if value is None:
             return None
-        collected = []
+        collected: list[Any] = []
         for child in node['children']:
             collected.append(self.visit(child, value))
         return collected
