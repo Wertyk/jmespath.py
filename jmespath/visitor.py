@@ -232,19 +232,23 @@ class TreeInterpreter(Visitor):
         except IndexError:
             return None
 
-    def visit_index_expression(self, node, value):
+    def visit_index_expression(
+        self, node: Dict[str, Any], value: Any
+    ) -> Any:
         result = value
         for node in node['children']:
             result = self.visit(node, result)
         return result
 
-    def visit_slice(self, node, value):
+    def visit_slice(self, node: Dict[str, Any], value: Any) -> Any:
         if not isinstance(value, list):
             return None
         s = slice(*node['children'])
         return value[s]
 
-    def visit_key_val_pair(self, node, value):
+    def visit_key_val_pair(
+        self, node: Dict[str, Any], value: Any
+    ) -> Any:
         return self.visit(node['children'][0], value)
 
     def visit_literal(self, node, value):
