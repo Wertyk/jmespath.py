@@ -276,15 +276,15 @@ class Parser(object):
         right = self._expression(self.BINDING_POWER['pipe'])
         return ast.pipe(left, right)
 
-    def _token_led_or(self, left):
+    def _token_led_or(self, left: Dict[str, Any]) -> Dict[str, Any]:
         right = self._expression(self.BINDING_POWER['or'])
         return ast.or_expression(left, right)
 
-    def _token_led_and(self, left):
+    def _token_led_and(self, left: Dict[str, Any]) -> Dict[str, Any]:
         right = self._expression(self.BINDING_POWER['and'])
         return ast.and_expression(left, right)
 
-    def _token_led_lparen(self, left):
+    def _token_led_lparen(self, left: Dict[str, Any]) -> Dict[str, Any]:
         if left['type'] != 'field':
             #  0 - first func arg or closing paren.
             # -1 - '(' token
