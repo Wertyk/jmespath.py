@@ -78,15 +78,15 @@ def pipe(left, right):
     return {'type': 'pipe', 'children': [left, right]}
 
 
-def projection(left, right):
+def projection(left, right) -> Dict[str, Any]:
     return {'type': 'projection', 'children': [left, right]}
 
 
-def subexpression(children):
+def subexpression(children) -> Dict[str, Any]:
     return {"type": "subexpression", 'children': children}
 
 
-def slice(start, end, step):
+def slice(start, end, step) -> Dict[str, Any]:
     return {"type": "slice", "children": [start, end, step]}
 
 
