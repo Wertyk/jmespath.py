@@ -320,13 +320,13 @@ class Parser(object):
     def _token_led_ne(self, left: Dict[str, Any]) -> Dict[str, Any]:
         return self._parse_comparator(left, 'ne')
 
-    def _token_led_gt(self, left):
+    def _token_led_gt(self, left: Dict[str, Any]) -> Dict[str, Any]:
         return self._parse_comparator(left, 'gt')
 
-    def _token_led_gte(self, left):
+    def _token_led_gte(self, left: Dict[str, Any]) -> Dict[str, Any]:
         return self._parse_comparator(left, 'gte')
 
-    def _token_led_lt(self, left):
+    def _token_led_lt(self, left: Dict[str, Any]) -> Dict[str, Any]:
         return self._parse_comparator(left, 'lt')
 
     def _token_led_lte(self, left):
