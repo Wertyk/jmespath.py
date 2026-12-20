@@ -151,10 +151,10 @@ class Parser(object):
     def _token_nud_literal(self, token: Dict[str, Any]) -> Dict[str, Any]:
         return ast.literal(token['value'])
 
-    def _token_nud_unquoted_identifier(self, token):
+    def _token_nud_unquoted_identifier(self, token: Dict[str, Any]) -> Dict[str, Any]:
         return ast.field(token['value'])
 
-    def _token_nud_quoted_identifier(self, token):
+    def _token_nud_quoted_identifier(self, token: Dict[str, Any]) -> Dict[str, Any]:
         field = ast.field(token['value'])
         # You can't have a quoted identifier as a function
         # name.
@@ -165,7 +165,7 @@ class Parser(object):
                 'Quoted identifier not allowed for function names.')
         return field
 
-    def _token_nud_star(self, token):
+    def _token_nud_star(self, token: Dict[str, Any]) -> Dict[str, Any]:
         left = ast.identity()
         if self._current_token() == 'rbracket':
             right = ast.identity()
