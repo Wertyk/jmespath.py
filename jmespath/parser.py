@@ -118,7 +118,7 @@ class Parser(object):
             e.expression = expression
             raise
 
-    def _parse(self, expression):
+    def _parse(self, expression: str) -> ParsedResult:
         self.tokenizer = lexer.Lexer().tokenize(expression)
         self._tokens = list(self.tokenizer)
         self._index = 0
@@ -129,7 +129,7 @@ class Parser(object):
                                         "Unexpected token: %s" % t['value'])
         return ParsedResult(expression, parsed)
 
-    def _expression(self, binding_power=0):
+    def _expression(self, binding_power: int = 0) -> Dict[str, Any]:
         left_token = self._lookahead_token(0)
         self._advance()
         nud_function = getattr(
@@ -148,7 +148,7 @@ class Parser(object):
                 current_token = self._current_token()
         return left
 
-    def _token_nud_literal(self, token):
+    def _token_nud_literal(self, token: Dict[str, Any]) -> Dict[str, Any]:
         return ast.literal(token['value'])
 
     def _token_nud_unquoted_identifier(self, token):
