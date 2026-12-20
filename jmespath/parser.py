@@ -253,11 +253,11 @@ class Parser(object):
     def _token_nud_current(self, token: Dict[str, Any]) -> Dict[str, Any]:
         return ast.current_node()
 
-    def _token_nud_expref(self, token):
+    def _token_nud_expref(self, token: Dict[str, Any]) -> Dict[str, Any]:
         expression = self._expression(self.BINDING_POWER['expref'])
         return ast.expref(expression)
 
-    def _token_led_dot(self, left):
+    def _token_led_dot(self, left: Dict[str, Any]) -> Dict[str, Any]:
         if not self._current_token() == 'star':
             right = self._parse_dot_rhs(self.BINDING_POWER['dot'])
             if left['type'] == 'subexpression':
@@ -272,7 +272,7 @@ class Parser(object):
                 self.BINDING_POWER['dot'])
             return ast.value_projection(left, right)
 
-    def _token_led_pipe(self, left):
+    def _token_led_pipe(self, left: Dict[str, Any]) -> Dict[str, Any]:
         right = self._expression(self.BINDING_POWER['pipe'])
         return ast.pipe(left, right)
 
