@@ -511,16 +511,16 @@ class Parser(object):
 
 @with_repr_method
 class ParsedResult(object):
-    def __init__(self, expression, parsed):
+    def __init__(self, expression: str, parsed: Dict[str, Any]) -> None:
         self.expression = expression
         self.parsed = parsed
 
-    def search(self, value, options=None):
+    def search(self, value: Any, options: Optional[visitor.Options] = None) -> Any:
         interpreter = visitor.TreeInterpreter(options)
         result = interpreter.visit(self.parsed, value)
         return result
 
-    def _render_dot_file(self):
+    def _render_dot_file(self) -> str:
         """Render the parsed AST as a dot file.
 
         Note that this is marked as an internal method because
