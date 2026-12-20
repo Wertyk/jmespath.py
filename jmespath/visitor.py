@@ -274,19 +274,25 @@ class TreeInterpreter(Visitor):
             collected.append(self.visit(child, value))
         return collected
 
-    def visit_or_expression(self, node, value):
+    def visit_or_expression(
+        self, node: Dict[str, Any], value: Any
+    ) -> Any:
         matched = self.visit(node['children'][0], value)
         if self._is_false(matched):
             matched = self.visit(node['children'][1], value)
         return matched
 
-    def visit_and_expression(self, node, value):
+    def visit_and_expression(
+        self, node: Dict[str, Any], value: Any
+    ) -> Any:
         matched = self.visit(node['children'][0], value)
         if self._is_false(matched):
             return matched
         return self.visit(node['children'][1], value)
 
-    def visit_not_expression(self, node, value):
+    def visit_not_expression(
+        self, node: Dict[str, Any], value: Any
+    ) -> bool:
         original_result = self.visit(node['children'][0], value)
         if _is_actual_number(original_result) and original_result == 0:
             # Special case for 0, !0 should be false, not true.
