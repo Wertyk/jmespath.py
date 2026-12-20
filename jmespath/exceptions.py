@@ -34,13 +34,13 @@ class ParseError(JMESPathError):
 
 @with_str_method
 class IncompleteExpressionError(ParseError):
-    def set_expression(self, expression):
+    def set_expression(self, expression) -> None:
         self.expression = expression
         self.lex_position = len(expression)
         self.token_type = None
         self.token_value = None
 
-    def __str__(self):
+    def __str__(self) -> str:
         # self.lex_position +1 to account for the starting double quote char.
         underline = ' ' * (self.lex_position + 1) + '^'
         return (
