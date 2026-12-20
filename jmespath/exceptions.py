@@ -91,7 +91,7 @@ class ArityError(ParseError):
 
 @with_str_method
 class VariadictArityError(ArityError):
-    def __str__(self):
+    def __str__(self) -> str:
         return ("Expected at least %s %s for function %s(), "
                 "received %s" % (
                     self.expected_arity,
@@ -102,14 +102,14 @@ class VariadictArityError(ArityError):
 
 @with_str_method
 class JMESPathTypeError(JMESPathError):
-    def __init__(self, function_name, current_value, actual_type,
-                 expected_types):
+    def __init__(self, function_name: str, current_value: Any,
+                 actual_type: str, expected_types: list[str]) -> None:
         self.function_name = function_name
         self.current_value = current_value
         self.actual_type = actual_type
         self.expected_types = expected_types
 
-    def __str__(self):
+    def __str__(self) -> str:
         return ('In function %s(), invalid type for value: %s, '
                 'expected one of: %s, received: "%s"' % (
                     self.function_name, self.current_value,
