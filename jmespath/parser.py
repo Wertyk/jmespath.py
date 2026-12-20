@@ -173,13 +173,13 @@ class Parser(object):
             right = self._parse_projection_rhs(self.BINDING_POWER['star'])
         return ast.value_projection(left, right)
 
-    def _token_nud_filter(self, token):
+    def _token_nud_filter(self, token: Dict[str, Any]) -> Dict[str, Any]:
         return self._token_led_filter(ast.identity())
 
-    def _token_nud_lbrace(self, token):
+    def _token_nud_lbrace(self, token: Dict[str, Any]) -> Dict[str, Any]:
         return self._parse_multi_select_hash()
 
-    def _token_nud_lparen(self, token):
+    def _token_nud_lparen(self, token: Dict[str, Any]) -> Dict[str, Any]:
         expression = self._expression()
         self._match('rparen')
         return expression
