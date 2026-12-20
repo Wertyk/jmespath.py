@@ -1,3 +1,7 @@
+from __future__ import annotations
+
+from typing import Any, Optional
+
 from jmespath.compat import with_str_method
 
 
@@ -8,17 +12,17 @@ class JMESPathError(ValueError):
 @with_str_method
 class ParseError(JMESPathError):
     _ERROR_MESSAGE = 'Invalid jmespath expression'
-    def __init__(self, lex_position, token_value, token_type,
-                 msg=_ERROR_MESSAGE):
+    def __init__(self, lex_position: int, token_value: Any, token_type: str,
+                 msg: str = _ERROR_MESSAGE) -> None:
         super(ParseError, self).__init__(lex_position, token_value, token_type)
         self.lex_position = lex_position
         self.token_value = token_value
-        self.token_type = token_type.upper()
+        self.token_type: Optional[str] = token_type.upper()
         self.msg = msg
         # Whatever catches the ParseError can fill in the full expression
         self.expression = None
 
-    def __str__(self):
+    def __str__(self) -> str:
         # self.lex_position +1 to account for the starting double quote char.
         underline = ' ' * (self.lex_position + 1) + '^'
         return (
