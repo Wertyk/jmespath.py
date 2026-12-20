@@ -184,17 +184,17 @@ class Parser(object):
         self._match('rparen')
         return expression
 
-    def _token_nud_flatten(self, token):
+    def _token_nud_flatten(self, token: Dict[str, Any]) -> Dict[str, Any]:
         left = ast.flatten(ast.identity())
         right = self._parse_projection_rhs(
             self.BINDING_POWER['flatten'])
         return ast.projection(left, right)
 
-    def _token_nud_not(self, token):
+    def _token_nud_not(self, token: Dict[str, Any]) -> Dict[str, Any]:
         expr = self._expression(self.BINDING_POWER['not'])
         return ast.not_expression(expr)
 
-    def _token_nud_lbracket(self, token):
+    def _token_nud_lbracket(self, token: Dict[str, Any]) -> Dict[str, Any]:
         if self._current_token() in ['number', 'colon']:
             right = self._parse_index_expression()
             # We could optimize this and remove the identity() node.
