@@ -68,13 +68,13 @@ class LexerError(ParseError):
 
 @with_str_method
 class ArityError(ParseError):
-    def __init__(self, expected, actual, name):
+    def __init__(self, expected: int, actual: int, name: str) -> None:
         self.expected_arity = expected
         self.actual_arity = actual
         self.function_name = name
         self.expression = None
 
-    def __str__(self):
+    def __str__(self) -> str:
         return ("Expected %s %s for function %s(), "
                 "received %s" % (
                     self.expected_arity,
@@ -82,7 +82,7 @@ class ArityError(ParseError):
                     self.function_name,
                     self.actual_arity))
 
-    def _pluralize(self, word, count):
+    def _pluralize(self, word: str, count: int) -> str:
         if count == 1:
             return word
         else:
