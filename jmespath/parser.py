@@ -25,11 +25,14 @@ A few notes on the implementation.
   consuming from the token iterator one token at a time.
 
 """
+from __future__ import annotations
+
 from jmespath import lexer
 from jmespath.compat import with_repr_method
 from jmespath import ast
 from jmespath import exceptions
 from jmespath import visitor
+from typing import Any, Dict, Iterator, List, Optional
 
 
 class Parser(object):
@@ -73,13 +76,13 @@ class Parser(object):
     _CACHE = {}
     _MAX_SIZE = 512
 
-    def __init__(self, lookahead=2):
-        self.tokenizer = None
-        self._tokens = [None] * lookahead
-        self._buffer_size = lookahead
-        self._index = 0
+    def __init__(self, lookahead: int = 2) -> None:
+        self.tokenizer: Optional[Iterator[Dict[str, Any]]] = None
+        self._tokens: List[Any] = [None] * lookahead
+        self._buffer_size: int = lookahead
+        self._index: int = 0
 
-    def parse(self, expression):
+    def parse(self, expression: str) -> ParsedResult:
         try:
             return self._CACHE[expression]
         except KeyError:
@@ -102,7 +105,7 @@ class Parser(object):
         self._CACHE[expression] = parsed_result
         return parsed_result
 
-    def _do_parse(self, expression):
+    def _do_parse(self, expression) -> ParsedResult:
         try:
             return self._parse(expression)
         except exceptions.LexerError as e:
