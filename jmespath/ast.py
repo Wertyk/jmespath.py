@@ -1,16 +1,20 @@
 # AST nodes have this structure:
 # {"type": <node type>", children: [], "value": ""}
 
+from __future__ import annotations
 
-def comparator(name, first, second):
+from typing import Any, Dict
+
+
+def comparator(name: str, first: Dict[str, Any], second: Dict[str, Any]) -> Dict[str, Any]:
     return {'type': 'comparator', 'children': [first, second], 'value': name}
 
 
-def current_node():
+def current_node() -> Dict[str, Any]:
     return {'type': 'current', 'children': []}
 
 
-def expref(expression):
+def expref(expression: Dict[str, Any]) -> Dict[str, Any]:
     return {'type': 'expref', 'children': [expression]}
 
 
