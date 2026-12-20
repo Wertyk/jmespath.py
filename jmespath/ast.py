@@ -54,15 +54,15 @@ def literal(literal_value: Any) -> Dict[str, Any]:
     return {'type': 'literal', 'value': literal_value, 'children': []}
 
 
-def multi_select_dict(nodes):
+def multi_select_dict(nodes: list[Dict[str, Any]]) -> Dict[str, Any]:
     return {"type": "multi_select_dict", "children": nodes}
 
 
-def multi_select_list(nodes):
+def multi_select_list(nodes: list[Dict[str, Any]]) -> Dict[str, Any]:
     return {"type": "multi_select_list", "children": nodes}
 
 
-def or_expression(left, right):
+def or_expression(left: Dict[str, Any], right: Dict[str, Any]) -> Dict[str, Any]:
     return {"type": "or_expression", "children": [left, right]}
 
 
