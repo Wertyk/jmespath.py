@@ -33,6 +33,7 @@ from jmespath import ast
 from jmespath import exceptions
 from jmespath import visitor
 from typing import Any, Dict, Iterator, List, Optional
+from typing import NoReturn, Union
 
 
 class Parser(object):
@@ -490,7 +491,7 @@ class Parser(object):
         raise exceptions.ParseError(lex_position, actual_value,
                                     actual_type, reason)
 
-    def _raise_parse_error_maybe_eof(self, expected_type, token):
+    def _raise_parse_error_maybe_eof(self, expected_type: Optional[Union[str, List[str]]], token: Dict[str, Any]) -> NoReturn:
         lex_position = token['start']
         actual_value = token['value']
         actual_type = token['type']
@@ -503,7 +504,7 @@ class Parser(object):
             lex_position, actual_value, actual_type, message)
 
     @classmethod
-    def purge(cls):
+    def purge(cls: type[Parser]) -> None:
         """Clear the expression compilation cache."""
         cls._CACHE.clear()
 
