@@ -146,13 +146,13 @@ class TreeInterpreter(Visitor):
             result = self.visit(node, result)
         return result
 
-    def visit_field(self, node, value):
+    def visit_field(self, node: Dict[str, Any], value: Any) -> Any:
         try:
             return value.get(node['value'])
         except AttributeError:
             return None
 
-    def visit_comparator(self, node, value):
+    def visit_comparator(self, node: Dict[str, Any], value: Any) -> Any:
         # Common case: comparator is == or !=
         comparator_func = self.COMPARATOR_FUNC[node['value']]
         if node['value'] in self._EQUALITY_OPS:
@@ -172,7 +172,7 @@ class TreeInterpreter(Visitor):
                 return None
             return comparator_func(left, right)
 
-    def visit_current(self, node, value):
+    def visit_current(self, node: Dict[str, Any], value: Any) -> Any:
         return value
 
     def visit_expref(self, node, value):
