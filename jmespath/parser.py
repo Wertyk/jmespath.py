@@ -447,16 +447,16 @@ class Parser(object):
             )
             self._raise_parse_error_for_token(t, msg)
 
-    def _error_nud_token(self, token):
+    def _error_nud_token(self, token: Dict[str, Any]):
         if token['type'] == 'eof':
             raise exceptions.IncompleteExpressionError(
                 token['start'], token['value'], token['type'])
         self._raise_parse_error_for_token(token, 'invalid token')
 
-    def _error_led_token(self, token):
+    def _error_led_token(self, token: Dict[str, Any]):
         self._raise_parse_error_for_token(token, 'invalid token')
 
-    def _match(self, token_type=None):
+    def _match(self, token_type: Optional[str] = None) -> None:
         # inline'd self._current_token()
         if self._current_token() == token_type:
             # inline'd self._advance()
