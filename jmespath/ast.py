@@ -30,15 +30,15 @@ def filter_projection(left: Dict[str, Any], right: Dict[str, Any], comparator: D
     return {'type': 'filter_projection', 'children': [left, right, comparator]}
 
 
-def flatten(node):
+def flatten(node: Dict[str, Any]) -> Dict[str, Any]:
     return {'type': 'flatten', 'children': [node]}
 
 
-def identity():
+def identity() -> Dict[str, Any]:
     return {"type": "identity", 'children': []}
 
 
-def index(index):
+def index(index: int) -> Dict[str, Any]:
     return {"type": "index", "value": index, "children": []}
 
 
