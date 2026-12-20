@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import string
 import warnings
 from json import loads
@@ -23,7 +25,7 @@ class Lexer(object):
         '}': 'rbrace',
     }
 
-    def tokenize(self, expression):
+    def tokenize(self, expression: str):
         self._initialize_for_expression(expression)
         while self._current is not None:
             if self._current in self.SIMPLE_TOKENS:
@@ -110,14 +112,14 @@ class Lexer(object):
         yield {'type': 'eof', 'value': '',
                'start': self._length, 'end': self._length}
 
-    def _consume_number(self):
+    def _consume_number(self) -> str:
         start = self._position
         buff = self._current
         while self._next() in self.VALID_NUMBER:
             buff += self._current
         return buff
 
-    def _initialize_for_expression(self, expression):
+    def _initialize_for_expression(self, expression) -> None:
         if not expression:
             raise EmptyExpressionError()
         self._position = 0
