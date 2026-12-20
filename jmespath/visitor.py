@@ -79,11 +79,15 @@ class Options(object):
 
 
 class _Expression(object):
-    def __init__(self, expression, interpreter):
+    def __init__(
+        self, expression: Dict[str, Any], interpreter: Visitor
+    ) -> None:
         self.expression = expression
         self.interpreter = interpreter
 
-    def visit(self, node, *args, **kwargs):
+    def visit(
+        self, node: Dict[str, Any], *args: Any, **kwargs: Any
+    ) -> Any:
         return self.interpreter.visit(node, *args, **kwargs)
 
 
