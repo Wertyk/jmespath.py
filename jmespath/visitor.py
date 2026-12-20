@@ -334,14 +334,14 @@ class TreeInterpreter(Visitor):
                 collected.append(current)
         return collected
 
-    def _is_false(self, value):
+    def _is_false(self, value: Any) -> bool:
         # This looks weird, but we're explicitly using equality checks
         # because the truth/false values are different between
         # python and jmespath.
         return (value == '' or value == [] or value == {} or value is None or
                 value is False)
 
-    def _is_true(self, value):
+    def _is_true(self, value: Any) -> bool:
         return not self._is_false(value)
 
 
