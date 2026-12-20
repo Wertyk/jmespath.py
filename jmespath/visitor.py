@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import operator
+from typing import Any, Dict, Optional, Type
 
 from jmespath import functions
 from jmespath.compat import string_type
@@ -43,7 +46,7 @@ def _is_comparable(x):
     return _is_actual_number(x) or isinstance(x, string_type)
 
 
-def _is_actual_number(x):
+def _is_actual_number(x: object) -> bool:
     # We need to handle python's quirkiness with booleans,
     # specifically:
     #
@@ -58,7 +61,11 @@ def _is_actual_number(x):
 
 class Options(object):
     """Options to control how a JMESPath function is evaluated."""
-    def __init__(self, dict_cls=None, custom_functions=None):
+    def __init__(
+        self,
+        dict_cls: Optional[Type[Dict[Any, Any]]] = None,
+        custom_functions: Optional[functions.Functions] = None,
+    ) -> None:
         #: The class to use when creating a dict.  The interpreter
         #  may create dictionaries during the evaluation of a JMESPath
         #  expression.  For example, a multi-select hash will
