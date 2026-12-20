@@ -175,22 +175,28 @@ class TreeInterpreter(Visitor):
     def visit_current(self, node: Dict[str, Any], value: Any) -> Any:
         return value
 
-    def visit_expref(self, node, value):
+    def visit_expref(
+        self, node: Dict[str, Any], value: Any
+    ) -> _Expression:
         return _Expression(node['children'][0], self)
 
-    def visit_function_expression(self, node, value):
-        resolved_args = []
+    def visit_function_expression(
+        self, node: Dict[str, Any], value: Any
+    ) -> Any:
+        resolved_args: list[Any] = []
         for child in node['children']:
             current = self.visit(child, value)
             resolved_args.append(current)
         return self._functions.call_function(node['value'], resolved_args)
 
-    def visit_filter_projection(self, node, value):
+    def visit_filter_projection(
+        self, node: Dict[str, Any], value: Any
+    ) -> Optional[list[Any]]:
         base = self.visit(node['children'][0], value)
         if not isinstance(base, list):
             return None
         comparator_node = node['children'][2]
-        collected = []
+        collected: list[Any] = []
         for element in base:
             if self._is_true(self.visit(comparator_node, element)):
                 current = self.visit(node['children'][1], element)
