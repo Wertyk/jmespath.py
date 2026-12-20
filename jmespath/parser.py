@@ -465,16 +465,16 @@ class Parser(object):
             self._raise_parse_error_maybe_eof(
                 token_type, self._lookahead_token(0))
 
-    def _match_multiple_tokens(self, token_types):
+    def _match_multiple_tokens(self, token_types: List[str]) -> None:
         if self._current_token() not in token_types:
             self._raise_parse_error_maybe_eof(
                 token_types, self._lookahead_token(0))
         self._advance()
 
-    def _advance(self):
+    def _advance(self) -> None:
         self._index += 1
 
-    def _current_token(self):
+    def _current_token(self) -> str:
         return self._tokens[self._index]['type']
 
     def _lookahead(self, number):
