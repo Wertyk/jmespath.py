@@ -1,6 +1,9 @@
+from __future__ import annotations
+
 import string
 import warnings
 from json import loads
+from typing import Any, Dict, Optional
 
 from jmespath.exceptions import LexerError, EmptyExpressionError
 
@@ -126,7 +129,7 @@ class Lexer(object):
         self._current = self._chars[self._position]
         self._length = len(self._expression)
 
-    def _next(self):
+    def _next(self) -> Optional[str]:
         if self._position == self._length - 1:
             self._current = None
         else:
@@ -134,7 +137,7 @@ class Lexer(object):
             self._current = self._chars[self._position]
         return self._current
 
-    def _consume_until(self, delimiter):
+    def _consume_until(self, delimiter: str) -> str:
         # Consume until the delimiter is reached,
         # allowing for the delimiter to be escaped with "\".
         start = self._position
@@ -155,7 +158,7 @@ class Lexer(object):
         self._next()
         return buff
 
-    def _consume_literal(self):
+    def _consume_literal(self) -> Dict[str, Any]:
         start = self._position
         lexeme = self._consume_until('`').replace('\\`', '`')
         try:
