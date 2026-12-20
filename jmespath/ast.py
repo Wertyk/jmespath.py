@@ -42,15 +42,15 @@ def index(index: int) -> Dict[str, Any]:
     return {"type": "index", "value": index, "children": []}
 
 
-def index_expression(children):
+def index_expression(children: list[Dict[str, Any]]) -> Dict[str, Any]:
     return {"type": "index_expression", 'children': children}
 
 
-def key_val_pair(key_name, node):
+def key_val_pair(key_name: str, node: Dict[str, Any]) -> Dict[str, Any]:
     return {"type": "key_val_pair", 'children': [node], "value": key_name}
 
 
-def literal(literal_value):
+def literal(literal_value: Any) -> Dict[str, Any]:
     return {'type': 'literal', 'value': literal_value, 'children': []}
 
 
