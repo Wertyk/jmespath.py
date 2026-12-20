@@ -50,7 +50,8 @@ class IncompleteExpressionError(ParseError):
 
 @with_str_method
 class LexerError(ParseError):
-    def __init__(self, lexer_position, lexer_value, message, expression=None):
+    def __init__(self, lexer_position: int, lexer_value: str,
+                 message: str, expression: Any = None) -> None:
         self.lexer_position = lexer_position
         self.lexer_value = lexer_value
         self.message = message
@@ -60,7 +61,7 @@ class LexerError(ParseError):
         # Whatever catches LexerError can set this.
         self.expression = expression
 
-    def __str__(self):
+    def __str__(self) -> str:
         underline = ' ' * self.lexer_position + '^'
         return 'Bad jmespath expression: %s:\n%s\n%s' % (
             self.message, self.expression, underline)
