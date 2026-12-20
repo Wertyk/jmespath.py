@@ -66,15 +66,15 @@ def or_expression(left: Dict[str, Any], right: Dict[str, Any]) -> Dict[str, Any]
     return {"type": "or_expression", "children": [left, right]}
 
 
-def and_expression(left, right):
+def and_expression(left: Dict[str, Any], right: Dict[str, Any]) -> Dict[str, Any]:
     return {"type": "and_expression", "children": [left, right]}
 
 
-def not_expression(expr):
+def not_expression(expr: Dict[str, Any]) -> Dict[str, Any]:
     return {"type": "not_expression", "children": [expr]}
 
 
-def pipe(left, right):
+def pipe(left: Dict[str, Any], right: Dict[str, Any]) -> Dict[str, Any]:
     return {'type': 'pipe', 'children': [left, right]}
 
 
